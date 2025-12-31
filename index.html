@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Northwind Studio</title>
+    <style>
+      :root {
+        --bg: #0f1419;
+        --bg-2: #0b0f14;
+        --ink: #f6f2ea;
+        --muted: #a8a39c;
+        --accent: #3bb89f;
+        --accent-2: #f2b35e;
+        --card: #141b22;
+        --ring: rgba(59, 184, 159, 0.2);
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Sora", "Avenir Next", "Gill Sans", "Candara", sans-serif;
+        color: var(--ink);
+        background: radial-gradient(1000px 600px at 20% -10%, rgba(59, 184, 159, 0.25), transparent),
+          radial-gradient(800px 500px at 90% 0%, rgba(242, 179, 94, 0.25), transparent),
+          linear-gradient(180deg, var(--bg), var(--bg-2));
+        min-height: 100vh;
+      }
+
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+
+      .logo-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: conic-gradient(from 120deg, var(--accent), #2d8f7c, #f2c14e);
+        box-shadow: 0 8px 20px rgba(10, 110, 97, 0.3);
+      }
+
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 18px;
+        font-size: 0.95rem;
+      }
+
+      nav a:hover {
+        color: var(--ink);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 32px;
+        align-items: center;
+        margin-top: 48px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 4vw, 3.6rem);
+        margin: 0 0 12px;
+        line-height: 1.05;
+      }
+
+      .hero p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: white;
+        box-shadow: 0 12px 24px rgba(10, 110, 97, 0.28);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: transparent;
+      }
+
+      .hero-card {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card::after {
+        content: "";
+        position: absolute;
+        right: -30px;
+        top: -40px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: rgba(242, 179, 94, 0.2);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .stat {
+        padding: 16px;
+        border-radius: 16px;
+        background: #1a222b;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.4rem;
+      }
+
+      .features {
+        margin-top: 64px;
+      }
+
+      .features h2 {
+        margin: 0 0 12px;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .feature-card {
+        background: #121920;
+        border-radius: 18px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+      }
+
+      .feature-card span {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--ring);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: rise 700ms ease forwards;
+      }
+
+      .reveal.delay-1 { animation-delay: 120ms; }
+      .reveal.delay-2 { animation-delay: 240ms; }
+      .reveal.delay-3 { animation-delay: 360ms; }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          display: none;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="logo">
+          <div class="logo-mark" aria-hidden="true"></div>
+          Simple Site
+        </div>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="reveal">
+          <h1>A simple modern website.</h1>
+          <p>
+            This is a lightweight layout with a header, hero, features, and a
+            footer.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get started</a>
+            <a class="btn btn-ghost" href="#features">View features</a>
+          </div>
+        </div>
+        <div class="hero-card reveal delay-1">
+          <h3>Quick summary</h3>
+          <p>
+            A compact card to show highlights and keep the layout balanced.
+          </p>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>3 sections</strong>
+              header, hero, features
+            </div>
+            <div class="stat">
+              <strong>1 layout</strong>
+              responsive and clean
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="reveal delay-2">
+          <h2>Simple features</h2>
+          <p class="muted">
+            Clear blocks that work well on desktop and mobile.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal delay-1">
+            <span>Layout</span>
+            <h3>Clean structure</h3>
+            <p>Easy to scan and easy to extend.</p>
+          </article>
+          <article class="feature-card reveal delay-2">
+            <span>Style</span>
+            <h3>Modern look</h3>
+            <p>Subtle colors, soft shadows, and readable type.</p>
+          </article>
+          <article class="feature-card reveal delay-3">
+            <span>Responsive</span>
+            <h3>Mobile ready</h3>
+            <p>Stacks cleanly on smaller screens.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer id="contact">
+        <div>hello@example.com</div>
+        <div>Built for a quick demo</div>
+      </footer>
+    </div>
+  </body>
+</html>
